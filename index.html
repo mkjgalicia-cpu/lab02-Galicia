@@ -1,88 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lumen</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-      crossorigin="anonymous">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumen</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+
+  
+  <style>
+    :root {
+      --midnight: #1c2140;
+      --amber: #ffb84d;
+      --mist: #eef1f7;
+      --ink: #20243a;
+      --dusk: #3b4276;
+    }
+
+    body {
+      font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--mist);
+    }
+    h1, h2, h5, .navbar-brand {
+      font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+
+    .navbar { background: var(--midnight) !important; }
+    .brand-dot {
+      display: inline-block;
+      width: .6rem;
+      height: .6rem;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px 3px rgba(255, 184, 77, .7);
+      margin-right: .5rem;
+    }
+
+  
+    .btn-primary {
+      --bs-btn-bg: var(--amber);
+      --bs-btn-border-color: var(--amber);
+      --bs-btn-color: var(--midnight);
+      --bs-btn-hover-bg: #ffc772;
+      --bs-btn-hover-border-color: #ffc772;
+      --bs-btn-hover-color: var(--midnight);
+      --bs-btn-active-bg: #f5a62e;
+      --bs-btn-active-border-color: #f5a62e;
+      --bs-btn-active-color: var(--midnight);
+      --bs-btn-focus-shadow-rgb: 255, 184, 77;
+      font-weight: 600;
+    }
+
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--midnight);
+      color: #fff;
+    }
+    .hero-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(95vw, 680px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle,
+        rgba(255, 184, 77, .55) 0%,
+        rgba(255, 184, 77, .18) 40%,
+        transparent 70%);
+      transition: opacity .6s ease;
+      pointer-events: none;
+    }
+    .hero.is-off .hero-glow { opacity: 0; }
+    .hero .container { position: relative; z-index: 1; }
+    .hero .lead { color: rgba(255, 255, 255, .82); max-width: 36rem; margin-inline: auto; }
+
+    /* Product cards */
+    .section-title { color: var(--midnight); font-weight: 800; }
+    .product {
+      border: 0;
+      border-radius: 1rem;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(28, 33, 64, .12);
+    }
+    .swatch {
+      height: 9rem;
+      display: grid;
+      place-items: center;
+      background: var(--midnight);
+    }
+    .bulb {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 50%;
+      background: var(--tone);
+      box-shadow: 0 0 40px 14px var(--tone);
+    }
+    .kelvin { color: var(--dusk); font-weight: 600; font-size: .9rem; }
+    .price { color: var(--midnight); font-weight: 600; font-size: 1.15rem; }
+
+    footer { background: var(--midnight) !important; color: rgba(255, 255, 255, .7); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-glow { transition: none; }
+    }
+  </style>
 </head>
+
 <body class="d-flex flex-column min-vh-100">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-  <div class="container">
-    <a class="navbar-brand" href="#">Lumen</a>
 
-    <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse" data-bs-target="#mainNav"
-            aria-controls="mainNav" aria-expanded="false"
-            aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
 
-    <div class="collapse navbar-collapse" id="mainNav">
-      <ul class="navbar-nav ms-auto">
-        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
-      </ul>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#"><span class="brand-dot"></span>Lumen</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav"
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+        </ul>
+      </div>
     </div>
-  </div>
-</nav>
-<section class="bg-light py-5">
-  <div class="container text-center py-4">
-    <h1 class="display-4 fw-bold">Lumen</h1>
-    <p class="lead mb-4">Smart lamps that match your light to your day, so you can focus, unwind, and sleep better.</p>
-    <a href="#" class="btn btn-primary btn-lg">Shop now</a>
-  </div>
-</section>
-<section class="py-5">
-  <div class="container">
-    <h2 class="mb-4">Featured products</h2>
+  </nav>
 
-    <div class="row g-3">
+  <main>
 
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="card h-100">
-          <div class="card-body">
-            <h5 class="card-title">Lumen Desk</h5>
-            <p class="card-text">Adjustable warm-to-cool desk lamp with a built-in focus timer.</p>
-            <p class="fw-bold mb-0">$59</p>
-          </div>
+    <section class="hero py-5" id="hero">
+      <div class="hero-glow"></div>
+      <div class="container text-center py-5">
+        <h1 class="display-3 fw-bold">Lumen</h1>
+        <p class="lead mb-4">Smart lamps that match your light to your day, so you can focus, unwind, and sleep better.</p>
+        <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
+          <a href="#products" class="btn btn-primary btn-lg">Shop now</a>
+          <button type="button" class="btn btn-outline-light btn-lg" id="lightToggle" aria-pressed="false">Turn the light off</button>
         </div>
       </div>
+    </section>
 
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="card h-100">
-          <div class="card-body">
-            <h5 class="card-title">Lumen Glow</h5>
-            <p class="card-text">Soft bedside light that dims gradually to help you wind down.</p>
-            <p class="fw-bold mb-0">$39</p>
+
+    <section class="py-5" id="products">
+      <div class="container">
+        <h2 class="section-title mb-4">Pick your light</h2>
+        <div class="row g-3">
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card product h-100">
+              <div class="swatch"><div class="bulb" style="--tone:#ffb347"></div></div>
+              <div class="card-body">
+                <h5 class="card-title">Lumen Glow</h5>
+                <p class="kelvin mb-2">2700K, warm</p>
+                <p class="card-text">Soft bedside light that dims gradually to help you wind down.</p>
+                <p class="price mb-0">$39</p>
+              </div>
+            </div>
           </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card product h-100">
+              <div class="swatch"><div class="bulb" style="--tone:#ffd9a0"></div></div>
+              <div class="card-body">
+                <h5 class="card-title">Lumen Dawn</h5>
+                <p class="kelvin mb-2">3000K, soft white</p>
+                <p class="card-text">Sunrise alarm lamp that brightens slowly for an easier wake-up.</p>
+                <p class="price mb-0">$79</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card product h-100">
+              <div class="swatch"><div class="bulb" style="--tone:#dce8ff"></div></div>
+              <div class="card-body">
+                <h5 class="card-title">Lumen Desk</h5>
+                <p class="kelvin mb-2">5000K, daylight</p>
+                <p class="card-text">Bright, adjustable desk lamp with a built-in focus timer.</p>
+                <p class="price mb-0">$59</p>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
+    </section>
+  </main>
 
-      <div class="col-12 col-md-6 col-lg-4">
-        <div class="card h-100">
-          <div class="card-body">
-            <h5 class="card-title">Lumen Dawn</h5>
-            <p class="card-text">Sunrise alarm lamp that brightens slowly for an easier wake-up.</p>
-            <p class="fw-bold mb-0">$79</p>
-          </div>
-        </div>
-      </div>
-
+ 
+  <footer class="bg-dark py-3 mt-auto">
+    <div class="container text-center">
+      &copy; 2026 Your Group Name. All rights reserved.
     </div>
-  </div>
-</section>
-<footer class="bg-dark text-white-50 py-3 mt-auto">
-  <div class="container text-center">
-    &copy; 2026 Your Group Name. All rights reserved.
-  </div>
-</footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-        crossorigin="anonymous"></script>
+  </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+          crossorigin="anonymous"></script>
+
+
+  <script>
+    const hero = document.getElementById("hero");
+    const toggle = document.getElementById("lightToggle");
+    toggle.addEventListener("click", () => {
+      const off = hero.classList.toggle("is-off");
+      toggle.textContent = off ? "Turn the light on" : "Turn the light off";
+      toggle.setAttribute("aria-pressed", off);
+    });
+  </script>
 </body>
 </html>
