@@ -18,6 +18,19 @@
 
   
   <style>
+    .product { transition: transform .25s ease, box-shadow .25s ease; }
+    .bulb { transition: box-shadow .25s ease, transform .25s ease; }
+
+    @media (hover: hover) {
+      .product:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 28px rgba(28, 33, 64, .22);
+      }
+      .product:hover .bulb {
+        box-shadow: 0 0 60px 24px var(--tone);
+        transform: scale(1.08);
+      }
+    }
     :root {
       --midnight: #1c2140;
       --amber: #ffb84d;
